@@ -85,7 +85,7 @@ tests/         structural checks, fixtures, recorded behavior results
 docs/          design, migration, evaluation, project principles
 ```
 
-A friendly work email still uses work guidance. A short English reply needs Chinese expression rules only if Chinese prose is also requested. A thank-you stays on the short social note. An original post, quote, long post, or Article adds the post note; commentary on news or a technical change adds the commentary note for that task. Work email, specialist translation, and technical documents keep their own notes. The skill does not load the entire directory for every task. See [design](docs/design.md) for source ownership and routing.
+A friendly work email still uses work guidance. A short English reply needs Chinese expression rules only if Chinese prose is also requested. A thank-you stays on the short social note. An X comment or reply adds the X reply note and does not switch to the post note. An original post, quote, long post, or Article adds the post note; commentary on news or a technical change adds the commentary note for that task. Work email, specialist translation, and technical documents keep their own notes. The skill does not load the entire directory for every task. See [design](docs/design.md) for source ownership and routing.
 
 ## Optional private voice
 
