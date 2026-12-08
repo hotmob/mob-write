@@ -66,10 +66,10 @@ class SocialRoutingTests(unittest.TestCase):
         self.assertIn("social-commentary.md", route("给原作者的直接回复"))
         self.assertIn("不读帖子成稿", route("给原作者的直接回复"))
         self.assertIn("social-posts.md", route("原创短帖"))
-        self.assertIn("才先读评论", route("原创短帖"))
+        self.assertIn("才先读新闻与技术进展评论", route("原创短帖"))
         self.assertIn("不读帖子成稿", route("不交付帖子"))
         self.assertIn("不读社交参考", route("工作邮件"))
-        self.assertIn("先读评论，再读帖子成稿，每份只读一次", social)
+        self.assertIn("按下表按需叠加参考，每份只读一次", social)
         self.assertNotIn("(social-commentary.md)", read("references/social-posts.md"))
         self.assertNotIn("(social-posts.md)", read("references/social-commentary.md"))
         replies = read("references/social-x-replies.md")
@@ -194,6 +194,11 @@ class SocialRoutingTests(unittest.TestCase):
         self.assertIn("自己帖下收到的评论", row)
         self.assertIn("别人帖下的主动评论", row)
         self.assertIn("不读帖子成稿", row.split("|")[2])
+        self.assertIn("普通感谢或确认留在本页", row)
+        news_row = next(line for line in social.splitlines() if line.startswith("| 给原作者"))
+        self.assertIn("若是 X 上的实质回复，再读 X 评论与回复", news_row)
+        original_row = next(line for line in social.splitlines() if line.startswith("| 原创短帖"))
+        self.assertNotIn("X 评论与回复", original_row)
         guide = read("references/social-x-replies.md")
         for phrase in (
             "还没有的一点",
@@ -203,7 +208,7 @@ class SocialRoutingTests(unittest.TestCase):
             "不为互动硬找分歧",
             "单独看",
             "Great post",
-            "助手或机器人",
+            "没有别的增量就跳过",
             "没有可套用的例句",
         ):
             self.assertIn(phrase, guide)
