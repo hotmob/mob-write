@@ -12,6 +12,7 @@ agents/openai.yaml               one discoverable writing entry
 references/
   work.md                        emails, requests, updates, decisions
   social.md                      social deliverable and analysis routing
+  social-x-replies.md            X comments and replies
   social-posts.md                short posts, quotes, long posts, Articles
   social-commentary.md           news and technical-progress commentary
   technical-document.md          explanations, formal documents, formatting
@@ -33,7 +34,7 @@ docs/                            design, migration, evaluation, project principl
 
 `SKILL.md` owns activation, shared constraints, and the choice of primary scene. `references/social.md` alone owns the choice and ordering of social references. The commentary and post references own analysis and format respectively; they do not route to each other. This design document, examples, and tests describe or exercise those rules without becoming a second runtime specification. Each deliverable selects a fitting scene, or uses only the core if none fits; Chinese expression, a supplied profile, or host-specific file handling are added only when they apply. A combined task evaluates each output separately: a useful email does not make a no-change progress post useful, and a friendly work message does not automatically become a social reply.
 
-The social route separates what to deliver from whether it needs a supported judgment. As examples, a simple thank-you stops at `social.md`; a direct reply with a judgment adds commentary but not post format; and analysis explicitly for a future post does not require a draft. `references/social.md` is the reference for the full routing table and read order. Ordinary factual questions do not activate the writing skill, even when the subject could be newsworthy.
+The social route separates what to deliver from whether it needs a supported judgment. As examples, a simple thank-you stops at `social.md`; an X comment or reply adds `social-x-replies.md` and not the post reference; a direct reply with a judgment adds commentary but not post format; and analysis explicitly for a future post does not require a draft. `references/social.md` is the reference for the full routing table and read order. Ordinary factual questions do not activate the writing skill, even when the subject could be newsworthy.
 
 Read applicable rules before drafting and reuse current sources within the task. Worked examples are opened when a relevant judgment needs calibration, not as a default reading list. They illustrate an error, a useful revision, its reason, and a boundary. Their sentences are not templates or the user's biography. No folder of examples should be loaded just because it exists.
 

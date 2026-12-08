@@ -20,6 +20,7 @@ SOCIAL_GUIDES = (
     "references/social.md",
     "references/social-posts.md",
     "references/social-commentary.md",
+    "references/social-x-replies.md",
     "references/sources.md",
 )
 
@@ -65,12 +66,17 @@ class SocialRoutingTests(unittest.TestCase):
         self.assertIn("social-commentary.md", route("给原作者的直接回复"))
         self.assertIn("不读帖子成稿", route("给原作者的直接回复"))
         self.assertIn("social-posts.md", route("原创短帖"))
-        self.assertIn("才先读评论", route("原创短帖"))
+        self.assertIn("才先读新闻与技术进展评论", route("原创短帖"))
         self.assertIn("不读帖子成稿", route("不交付帖子"))
         self.assertIn("不读社交参考", route("工作邮件"))
-        self.assertIn("先读评论，再读帖子成稿，每份只读一次", social)
+        self.assertIn("按下表按需叠加参考，每份只读一次", social)
         self.assertNotIn("(social-commentary.md)", read("references/social-posts.md"))
         self.assertNotIn("(social-posts.md)", read("references/social-commentary.md"))
+        replies = read("references/social-x-replies.md")
+        self.assertNotIn("(social-posts.md)", replies)
+        self.assertNotIn("(social-commentary.md)", replies)
+        self.assertNotIn("(social-x-replies.md)", read("references/social-posts.md"))
+        self.assertNotIn("(social-x-replies.md)", read("references/social-commentary.md"))
 
     def test_short_posts_are_not_forced_into_headlines_or_nicknames(self):
         posts = read("references/social-posts.md")
@@ -177,9 +183,54 @@ class SocialRoutingTests(unittest.TestCase):
         self.assertIn("短帖不另加标题", examples)
         self.assertIn("不写成三段", examples)
 
+    def test_x_replies_route_from_the_social_table(self):
+        self.assertNotIn("social-x-replies.md", read("SKILL.md"))
+        self.assertNotIn("social-x-replies.md", read("references/profile.md"))
+        self.assertNotIn("social-x-replies.md", read("references/learning.md"))
+        social = read("references/social.md")
+        self.assertEqual(social.count("social-x-replies.md"), 1)
+        row = next(line for line in social.splitlines() if "social-x-replies.md" in line)
+        self.assertIn("X 评论或回复", row)
+        self.assertIn("自己帖下收到的评论", row)
+        self.assertIn("别人帖下的主动评论", row)
+        self.assertIn("不读帖子成稿", row.split("|")[2])
+        self.assertIn("普通感谢或确认留在本页", row)
+        news_row = next(line for line in social.splitlines() if line.startswith("| 给原作者"))
+        self.assertIn("若是 X 上的实质回复，再读 X 评论与回复", news_row)
+        original_row = next(line for line in social.splitlines() if line.startswith("| 原创短帖"))
+        self.assertNotIn("X 评论与回复", original_row)
+        guide = read("references/social-x-replies.md")
+        for phrase in (
+            "还没有的一点",
+            "一两句",
+            "能删就删",
+            "我也遇到过",
+            "不为互动硬找分歧",
+            "单独看",
+            "Great post",
+            "没有别的增量就跳过",
+            "没有可套用的例句",
+        ):
+            self.assertIn(phrase, guide)
+        for phrase in (
+            "That's wild",
+            "Not gonna lie",
+            "Thoughts?",
+            "Curious to hear",
+            "配额",
+            "浏览器",
+            "Chrome",
+            "work-win",
+            "/home/",
+            "comment-templates",
+        ):
+            self.assertNotIn(phrase, guide)
+
     def test_subguides_are_part_of_the_public_package(self):
         self.assertIn("references/social-posts.md", builder.SKILL_FILES)
         self.assertIn("references/social-commentary.md", builder.SKILL_FILES)
+        self.assertIn("references/social-x-replies.md", builder.SKILL_FILES)
+        self.assertNotIn("docs/review-candidates-x.md", builder.SKILL_FILES)
 
 
 if __name__ == "__main__":

@@ -41,3 +41,16 @@ A separate local note named x-viral-writing was reviewed while extending social 
 Portable ideas absorbed into `social-posts.md`: name the reader and the useful reason to share; open with a supported, specific change; identify the topic in recognizable terms; keep one useful detail; sound like a person; match the requested medium; add a visual only when it carries information; if the user later supplies their own results, treat repeated patterns as hypotheses.
 
 Omitted, because the note did not include evidence this repository can check: recommender weights, required numbers, required images, length bands, posting quotas, a conflict line in every post, a “most people versus experts” contrast, promises of virality, and platform sending mechanics. Those claims are not restated here and are not writing rules.
+
+## Reviewed X reply notes (2026-12-07)
+
+Expression only. These public repositories were reviewed for how an X comment or reply should read. No upstream text is bundled, and no commit is pinned here. Nothing in this section grants finding posts, following, liking, or sending.
+
+- [belzoralolbtw/x-agent-skill](https://github.com/belzoralolbtw/x-agent-skill) (`x-reply`): add a point the post does not already make; stay short; do not restate; do not invent experience; do not add a link or a follow request.
+- [liftli-ai/x-agent-skills](https://github.com/liftli-ai/x-agent-skills) (`x-reply-generator`): add one new angle; use the language of that post; use only numbers and experience already in hand.
+- [piupiuyao/X-ops-skill](https://github.com/piupiuyao/X-ops-skill): a comment should still say something specific when read alone; delete a sentence that can be deleted.
+- [Hakurei-git/xpost](https://github.com/Hakurei-git/xpost): answer the post in front of you, in a sentence or two.
+
+Portable ideas absorbed into `social-x-replies.md`: supply the missing point in the post's language; keep one or two sentences and cut the last when it adds nothing; use only supplied or checked material; choose one move (an unstated distinction or consequence, a checkable fact, a conditional objection the material supports, or a question only the author can answer, grounded in an observation); refuse empty praise, follow trades, tags, links, bait, and any line that says an assistant is running the account. These are methods, not fill-in lines.
+
+Not imported as writing rules: comment-template libraries, fixed casual phrases, English word caps applied to Chinese, product pitches inside the skill, disagreement invented for engagement, deliberate mistakes, and any quota or client procedure.
