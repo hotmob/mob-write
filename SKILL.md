@@ -9,7 +9,11 @@ Help the recipient understand, judge, act, or connect. Start with the request an
 
 ## Decide before drafting
 
-Establish purpose, recipient, relationship, medium, and edit scope. Ask only about material gaps. Evaluate compound requests item by item: one useful email does not make an unchanged group update useful.
+**The outcome comes first.** Decide what the text should help its intended reader understand, feel, judge, or do. Use the request, relationship, medium, and context the reader will actually see. Ask only about material gaps; do not add a form or expose the reasoning in the draft.
+
+Apply the user's actual requirements and preserve facts, meaning, essential conditions, and permission boundaries. Within those boundaries, route guidance, writing conventions, examples, and upstream tips are means, not ends. Use a technique only if it helps the intended outcome here. When a default would work against that outcome, drop the default. Do not turn a past example into a universal requirement. For example, the same X short-post format can inform a new reader or invite a next move; only the first necessarily needs all the context required to understand the news.
+
+Evaluate compound requests item by item: one useful email does not make an unchanged group update useful.
 
 Check the contribution before polishing: information, judgment, coordination, or an appropriate social response. Gratitude and empathy need no follow-up question. If a routine broadcast adds nothing and no reporting obligation is supplied, recommend omitting it without drafting a hypothetical fallback. A supplied reporting obligation or instruction to retain the text calls for a faithful report without inventing progress.
 
@@ -45,8 +49,10 @@ Do not load whole reference, example, or profile directories, or every social su
 
 ## Write and check
 
-Lead with the reader's need; keep evidence and conditions near claims. Prefer concrete actions and familiar words. Remove repetition, slogans, generic praise, forced insights, aphorism endings, consulting or slide jargon, and stock lines such as “table stakes,” “the hard part is,” “what really got me,” and “this is the part nobody talks about.” Do not manufacture “it's not A, it's B” or “A matters more than B,” and do not pad one point into a three-item list or triad; keep a comparison or grouping the source actually uses. Brevity cannot justify losing a necessary condition or explanation.
+Start where it best serves the reader and the intended outcome; put any necessary evidence or condition close to the claim it qualifies. Prefer concrete actions and familiar words. Remove repetition, slogans, generic praise, forced insights, aphorism endings, consulting or slide jargon, and stock lines such as “table stakes,” “the hard part is,” “what really got me,” and “this is the part nobody talks about.” Do not manufacture “it's not A, it's B” or “A matters more than B,” and do not pad one point into a three-item list or triad; keep a comparison or grouping the source actually uses. Brevity cannot justify losing a necessary condition or explanation.
 
 Before delivery, recheck each item's usefulness, recipient language, edit scope, and factual boundaries. Explain material changes when reviewing; otherwise give usable copy, usually one version. Current requirements and system constraints outrank profile preferences. Drafting grants no sending, publishing, account-change, or memory-write authority. Claim an external action only with execution evidence.
+
+**When maintaining this skill:** before promoting a default or importing a reference, compare the same material under two valid purposes and ask what would break if the rule applied to both. Check a positive pair and a case that must still fail (for example, a misleading omission). See [the same-source social contrast](examples/social.md#s5--same-source-different-purpose--同一素材不同目的). Keep a default flexible if the pair requires different answers. This check is for skill changes, not a mandatory drafting checklist.
 
 No external service is required. Corpus tools and third-party examples are optional; see [sources and licensing](references/sources.md).

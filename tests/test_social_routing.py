@@ -78,29 +78,27 @@ class SocialRoutingTests(unittest.TestCase):
         self.assertNotIn("(social-x-replies.md)", read("references/social-posts.md"))
         self.assertNotIn("(social-x-replies.md)", read("references/social-commentary.md"))
 
-    def test_short_posts_are_not_forced_into_headlines_or_nicknames(self):
+    def test_short_post_forms_serve_the_intended_outcome(self):
         posts = read("references/social-posts.md")
         self.assertIn("普通短帖默认不另加标题", posts)
         self.assertIn("Article、长文，或用户明确要求标题时，另拟标题", posts)
         self.assertIn("不复制成短帖标题", posts)
-        self.assertIn("前两行", posts)
-        self.assertIn("钩子必须真实，正文要兑现", posts)
-        self.assertIn("Google Gemini4Neon", posts)
-        self.assertIn("单独的 Neon", posts)
-        self.assertIn("不表示该名称下有任何已核实的产品事实", posts)
+        for purpose in ("要传达消息", "要抛出话题", "先不交代人名"):
+            self.assertIn(purpose, posts)
+        self.assertIn("不靠假事实、编造冲突或断章取义", posts)
+        self.assertNotIn("第一次出现用可辨认的全称", posts)
+        self.assertNotIn("普通短帖的第一句就能辨认对象", posts)
         self.assertIn("不要求每条都有数字", posts)
         self.assertIn("不要求每条配图", posts)
         self.assertIn("不用“大多数人”对“高手”", posts)
-        self.assertIn("我更在意", posts)
         self.assertIn("未经验证的推荐权重", posts)
 
     def test_short_post_without_action_can_stop_at_the_facts(self):
         posts = read("references/social-posts.md")
-        self.assertIn("两样都没有时，判断必须让读者多知道一件事实里还没有的具体的事", posts)
-        self.assertIn("只留下事实和来源，就算一条写完的帖子", posts)
-        self.assertIn("不要默认收成两块：一段事实，再加一段判断", posts)
-        self.assertNotIn("就直接写有依据的判断", posts)
-        self.assertIn("不要用「我最想看……」「我更在意……」代替行动", posts)
+        self.assertIn("一句事实加链接也可以成帖", posts)
+        self.assertIn("直接说判断，不强拗成行动计划", posts)
+        self.assertIn("不要默认收成一段事实加一段判断", posts)
+        self.assertIn("不用「我最想看……」代替行动", posts)
 
     def test_commentary_uses_three_dimensions_without_a_three_part_draft(self):
         commentary = read("references/social-commentary.md")
@@ -180,7 +178,10 @@ class SocialRoutingTests(unittest.TestCase):
         self.assertIn("## S4 —", examples)
         self.assertIn("北风软件", examples)
         self.assertIn("灯塔实验室", examples)
-        self.assertIn("短帖不另加标题", examples)
+        self.assertIn("同一素材不同目的", examples)
+        self.assertIn("两个短帖例子都应通过", examples)
+        self.assertIn("把演示写成了可用性证明", examples)
+        self.assertIn("The outcome comes first", read("SKILL.md"))
         self.assertIn("不写成三段", examples)
 
     def test_x_replies_route_from_the_social_table(self):
@@ -202,14 +203,14 @@ class SocialRoutingTests(unittest.TestCase):
         guide = read("references/social-x-replies.md")
         for phrase in (
             "还没有的一点",
-            "一两句",
-            "能删就删",
+            "一个自然反应可以成立",
+            "不强求新增论点",
+            "还在就删",
             "我也遇到过",
             "不为互动硬找分歧",
-            "单独看",
-            "Great post",
+            "不测试抽掉原帖后的可读性",
+            "那不是铺垫，照实答",
             "没有别的增量就跳过",
-            "没有可套用的例句",
         ):
             self.assertIn(phrase, guide)
         for phrase in (
