@@ -203,7 +203,6 @@ class SocialRoutingTests(unittest.TestCase):
         guide = read("references/social-x-replies.md")
         for phrase in (
             "还没有的一点",
-            "一个自然反应可以成立",
             "不强求新增论点",
             "还在就删",
             "我也遇到过",
@@ -226,6 +225,17 @@ class SocialRoutingTests(unittest.TestCase):
             "comment-templates",
         ):
             self.assertNotIn(phrase, guide)
+
+    def test_x_short_social_reactions_are_not_filler(self):
+        guide = read("references/social-x-replies.md")
+        for phrase in (
+            "共鸣、惊讶、祝贺、关切本身就是回复",
+            "单条轻接话不因短或没有新论点而淘汰",
+            "批量复制同一条短评来凑数",
+            "有人问具体事实时，仍直接回答",
+            "「已关」须确实已关注",
+        ):
+            self.assertIn(phrase, guide)
 
     def test_subguides_are_part_of_the_public_package(self):
         self.assertIn("references/social-posts.md", builder.SKILL_FILES)
