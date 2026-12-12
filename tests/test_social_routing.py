@@ -205,7 +205,11 @@ class SocialRoutingTests(unittest.TestCase):
             "还没有的一点",
             "不强求新增论点",
             "还在就删",
-            "我也遇到过",
+            "不写未经核对的数字、经历或案例",
+            "私信引导",
+            "关注请求",
+            "无关话题标签或链接",
+            "编出来的数字或案例",
             "不为互动硬找分歧",
             "不测试抽掉原帖后的可读性",
             "那不是铺垫，照实答",
@@ -223,6 +227,11 @@ class SocialRoutingTests(unittest.TestCase):
             "work-win",
             "/home/",
             "comment-templates",
+            "泛互关招揽",
+            "我也遇到过",
+            "没有亲历不写第一人称经历",
+            "正在经历同一件事",
+            "编出来的经历",
         ):
             self.assertNotIn(phrase, guide)
 
