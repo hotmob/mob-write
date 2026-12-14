@@ -196,6 +196,10 @@ class SocialRoutingTests(unittest.TestCase):
         self.assertIn("别人帖下的主动评论", row)
         self.assertIn("不读帖子成稿", row.split("|")[2])
         self.assertIn("普通感谢或确认留在本页", row)
+        self.assertIn("不为互动硬找分歧", social)
+        self.assertIn("保持自然", social)
+        self.assertNotIn("不编造“我也遇到过”", social)
+        self.assertNotIn("不硬造经历或立场", social)
         news_row = next(line for line in social.splitlines() if line.startswith("| 给原作者"))
         self.assertIn("若是 X 上的实质回复，再读 X 评论与回复", news_row)
         original_row = next(line for line in social.splitlines() if line.startswith("| 原创短帖"))
@@ -206,8 +210,8 @@ class SocialRoutingTests(unittest.TestCase):
             "不强求新增论点",
             "还在就删",
             "不写未经核对的数字、经历或案例",
+            "不主动加私信引导、无关话题标签或链接",
             "私信引导",
-            "关注请求",
             "无关话题标签或链接",
             "编出来的数字或案例",
             "不为互动硬找分歧",
@@ -228,6 +232,7 @@ class SocialRoutingTests(unittest.TestCase):
             "/home/",
             "comment-templates",
             "泛互关招揽",
+            "关注请求",
             "我也遇到过",
             "没有亲历不写第一人称经历",
             "正在经历同一件事",
